@@ -360,6 +360,56 @@ st.markdown("""
         transform: translateY(-1px);
         box-shadow: 0 6px 16px rgba(2, 132, 199, 0.30);
     }
+    /* ==========================================
+       RESPONSIVE DESIGN UNTUK LAYAR HP (MOBILE)
+       ========================================== */
+    @media (max-width: 768px) {
+        .block-container {
+            padding-top: 2.2rem !important;
+            padding-left: 0.9rem !important;
+            padding-right: 0.9rem !important;
+        }
+
+        /* Hero Banner menumpuk vertikal di HP agar judul tidak terpotong per suku kata */
+        .uns-hero {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            padding: 1.25rem 1.2rem !important;
+            gap: 0.9rem !important;
+        }
+        .uns-hero h1 {
+            font-size: 1.32rem !important;
+            line-height: 1.3 !important;
+        }
+        .uns-hero p {
+            font-size: 0.82rem !important;
+        }
+
+        /* Widget kanan hero melebar penuh di bawah deskripsi */
+        .hero-widget {
+            width: 100% !important;
+            min-width: unset !important;
+            display: flex !important;
+            justify-content: space-between !important;
+            align-items: center !important;
+            padding: 0.75rem 1rem !important;
+        }
+
+        /* Grid 5 Kartu Fakultas otomatis jadi 2 kolom di HP */
+        .fak-grid {
+            grid-template-columns: repeat(2, 1fr) !important;
+            gap: 10px !important;
+        }
+        .ocw-card {
+            min-height: 118px !important;
+            padding: 0.85rem !important;
+        }
+
+        /* Kartu KPI Metrik lebih ringkas di HP */
+        div[data-testid="stMetricValue"] {
+            font-size: 1.25rem !important;
+        }
+    }
 </style>
 """, unsafe_allow_html=True)
 
