@@ -410,6 +410,17 @@ st.markdown("""
             font-size: 1.25rem !important;
         }
     }
+    /* Transisi fade singkat 0.12s & langsung kunci tombol agar tidak bisa diklik ganda */
+    [data-stale="true"] {
+        opacity: 0 !important;
+        pointer-events: none !important;
+        transition: opacity 0.12s ease-out !important;
+    }
+
+    /* Percepat animasi masuk halaman baru agar terasa responsif */
+    .block-container {
+        animation: fadeSlideUp 0.18s ease-out !important;
+    }
 </style>
 """, unsafe_allow_html=True)
 
@@ -445,7 +456,7 @@ def get_connection():
         password="",
         database="db_pendaftaran_wisuda"
     )
-
+@st.cache_data(ttl=30, show_spinner=False)
 def run_query(query, params=None):
     conn = get_connection()
     try:
@@ -510,6 +521,7 @@ def delete_record_cascade(table_name, pk_col, pk_val, cascade=True):
 
         cursor.execute(f"DELETE FROM {table_name} WHERE {pk_col} = %s", (pk_val,))
         conn.commit()
+        st.cache_data.clear()
         return True, f"Data `{pk_val}` pada tabel `{table_name}` berhasil dihapus!"
     except Error as e:
         conn.rollback()
@@ -647,12 +659,12 @@ with st.sidebar:
         st.markdown('<div class="signout-box">', unsafe_allow_html=True)
         if st.button("⏻  Sign Out", key="btn_signout", use_container_width=True):
             st.toast("Berhasil keluar dari akun.", icon="👋")
-            time.sleep(0.5)
             st.session_state.logged_in = False
             st.session_state.role = None
             st.session_state.user_id = None
             st.session_state.user_name = None
             st.session_state.menu_aktif = "1. Dashboard & Visualisasi"
+            st.cache_data.clear()
             st.rerun()
         st.markdown("</div>", unsafe_allow_html=True)
 
