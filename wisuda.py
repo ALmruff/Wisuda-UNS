@@ -738,65 +738,127 @@ if menu != "Login Portal":
 # ==========================================
 # HALAMAN LOGIN MODERN GLASSMORPHISM (MAHASISWA & ADMIN)
 # ==========================================
-# CSS untuk menyulap st.tabs menjadi Glass Pill Switcher Modern (Transisi Instan Tanpa Kedip)
+if menu == "Login Portal":
     st.markdown("""
-        <style>
-            /* Hilangkan garis bawah merah & border bawaan Streamlit Tabs */
-            .stTabs [data-baseweb="tab-highlight"],
-            .stTabs [data-baseweb="tab-border"] {
-                display: none !important;
-            }
-            /* Wadah Kapsul Kaca (Glass Pill Container) */
-            .stTabs [data-baseweb="tab-list"] {
-                display: flex !important;
-                gap: 6px !important;
-                background: rgba(255, 255, 255, 0.52) !important;
-                backdrop-filter: blur(18px) saturate(160%) !important;
-                -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
-                border: 1.5px solid rgba(255, 255, 255, 0.88) !important;
-                padding: 5px !important;
-                border-radius: 16px !important;
-                margin-bottom: 0.75rem !important;
-                box-shadow: 0 8px 24px rgba(2, 132, 199, 0.06) !important;
-            }
-            /* Tombol Tab Tidak Aktif */
-            .stTabs [data-baseweb="tab"] {
-                flex: 1 !important;
-                justify-content: center !important;
-                border-radius: 12px !important;
-                padding: 0.6rem 1rem !important;
-                font-weight: 700 !important;
-                font-size: 0.88rem !important;
-                color: #475569 !important;
-                background: transparent !important;
-                border: none !important;
-                transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
-            }
-            .stTabs [data-baseweb="tab"]:hover {
-                color: #0284C7 !important;
-                background: rgba(255, 255, 255, 0.45) !important;
-            }
-            /* Tombol Tab Aktif (Menyala Biru Gradasi UNS) */
-            .stTabs [aria-selected="true"] {
-                background: linear-gradient(135deg, #0284C7, #0077B6) !important;
-                color: #FFFFFF !important;
-                box-shadow: 0 4px 14px rgba(2, 132, 199, 0.28) !important;
-            }
-            /* Animasi Halus Saat Isi Tab Berganti */
-            .stTabs [data-baseweb="tab-panel"] {
-                animation: smoothTabFade 0.28s cubic-bezier(0.16, 1, 0.3, 1) !important;
-                padding-top: 0 !important;
-            }
-            @keyframes smoothTabFade {
-                from { opacity: 0; transform: translateY(6px) scale(0.99); }
-                to { opacity: 1; transform: translateY(0) scale(1); }
-            }
-        </style>
+    <style>
+        section[data-testid="stSidebar"], button[data-testid="collapsedControl"] {
+            display: none !important;
+        }
+        .block-container {
+            padding-top: 2.2rem !important;
+            max-width: 1120px !important;
+        }
+        .stApp {
+            background:
+                radial-gradient(circle at 20% 25%, rgba(56, 189, 248, 0.24) 0%, transparent 42%),
+                radial-gradient(circle at 80% 75%, rgba(250, 204, 21, 0.18) 0%, transparent 40%),
+                radial-gradient(circle at 75% 20%, rgba(16, 185, 129, 0.15) 0%, transparent 38%),
+                linear-gradient(135deg, #E0F2FE 0%, #F8FAFC 55%, #ECFDF5 100%) !important;
+        }
+        div[data-testid="stButton"] button[kind="tertiary"] {
+            background: rgba(255, 255, 255, 0.55) !important;
+            backdrop-filter: blur(12px) !important;
+            border: 1px solid rgba(255, 255, 255, 0.85) !important;
+            border-radius: 999px !important;
+            padding: 0.35rem 1rem !important;
+            color: #0F172A !important;
+            font-weight: 600 !important;
+            font-size: 0.82rem !important;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04) !important;
+        }
+        div[data-testid="stButton"] button[kind="tertiary"]:hover {
+            background: rgba(255, 255, 255, 0.9) !important;
+            color: #0284C7 !important;
+            transform: translateX(-2px);
+        }
+        .stTabs [data-baseweb="tab-highlight"],
+        .stTabs [data-baseweb="tab-border"] {
+            display: none !important;
+        }
+        .stTabs [data-baseweb="tab-list"] {
+            display: flex !important;
+            gap: 6px !important;
+            background: rgba(255, 255, 255, 0.52) !important;
+            backdrop-filter: blur(18px) saturate(160%) !important;
+            -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+            border: 1.5px solid rgba(255, 255, 255, 0.88) !important;
+            padding: 5px !important;
+            border-radius: 16px !important;
+            margin-bottom: 0.75rem !important;
+            box-shadow: 0 8px 24px rgba(2, 132, 199, 0.06) !important;
+        }
+        .stTabs [data-baseweb="tab"] {
+            flex: 1 !important;
+            justify-content: center !important;
+            border-radius: 12px !important;
+            padding: 0.6rem 1rem !important;
+            font-weight: 700 !important;
+            font-size: 0.88rem !important;
+            color: #475569 !important;
+            background: transparent !important;
+            border: none !important;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        }
+        .stTabs [data-baseweb="tab"]:hover {
+            color: #0284C7 !important;
+            background: rgba(255, 255, 255, 0.45) !important;
+        }
+        .stTabs [aria-selected="true"] {
+            background: linear-gradient(135deg, #0284C7, #0077B6) !important;
+            color: #FFFFFF !important;
+            box-shadow: 0 4px 14px rgba(2, 132, 199, 0.28) !important;
+        }
+        .stTabs [data-baseweb="tab-panel"] {
+            animation: smoothTabFade 0.28s cubic-bezier(0.16, 1, 0.3, 1) !important;
+            padding-top: 0 !important;
+        }
+        @keyframes smoothTabFade {
+            from { opacity: 0; transform: translateY(6px) scale(0.99); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        div[data-testid="stForm"] {
+            background: rgba(255, 255, 255, 0.62) !important;
+            backdrop-filter: blur(22px) saturate(180%) !important;
+            -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+            border: 1.5px solid rgba(255, 255, 255, 0.92) !important;
+            border-radius: 24px !important;
+            padding: 1.75rem 1.65rem !important;
+            box-shadow: 0 20px 45px rgba(2, 132, 199, 0.09), inset 0 1px 0 rgba(255,255,255,0.9) !important;
+        }
+        div[data-baseweb="input"] > div {
+            background: rgba(255, 255, 255, 0.78) !important;
+            border: 1px solid rgba(186, 230, 253, 0.9) !important;
+            border-radius: 13px !important;
+            transition: all 0.2s ease !important;
+        }
+        div[data-baseweb="input"] > div:focus-within {
+            background: #FFFFFF !important;
+            border-color: #0284C7 !important;
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14) !important;
+        }
+    </style>
+    """, unsafe_allow_html=True)
+
+    col_l, col_mid, col_r = st.columns([1, 1.32, 1])
+    with col_mid:
+        if st.button("← Kembali ke Beranda", type="tertiary"):
+            st.session_state.menu_aktif = "1. Dashboard & Visualisasi"
+            st.rerun()
+
+        logo_login = (
+            f'<img src="{LOGO_DATA_URI}" style="width:62px; height:62px; object-fit:contain; filter:drop-shadow(0 4px 10px rgba(2,132,199,0.18)); margin-bottom:10px;">'
+            if LOGO_DATA_URI else '<div style="font-size:2.4rem; margin-bottom:6px;">🎓</div>'
+        )
+        st.markdown(f"""
+        <div style="text-align:center; background:rgba(255,255,255,0.62); backdrop-filter:blur(22px) saturate(180%); -webkit-backdrop-filter:blur(22px) saturate(180%); border:1.5px solid rgba(255,255,255,0.92); border-radius:24px; padding:1.5rem 1.3rem 1.25rem 1.3rem; margin:0.65rem 0 0.85rem 0; box-shadow:0 16px 36px rgba(2,132,199,0.08), inset 0 1px 0 rgba(255,255,255,0.9);">
+            {logo_login}
+            <div style="font-size:1.42rem; font-weight:800; color:#0F172A; letter-spacing:-0.3px;">Portal WISUDA UNS</div>
+            <div style="font-size:0.82rem; color:#475569; margin-top:3px; font-weight:500;">Universitas Sebelas Maret • Layanan Kelulusan Terpadu</div>
+        </div>
         """, unsafe_allow_html=True)
 
         tab_mhs_login, tab_adm_login = st.tabs(["Mahasiswa", "Administrator"])
 
-        # TAB 1: MAHASISWA
         with tab_mhs_login:
             with st.form("form_login_mahasiswa"):
                 st.markdown("""
@@ -862,7 +924,6 @@ if menu != "Login Portal":
                         else:
                             st.warning("NIM, Nama Lengkap, dan NIK wajib diisi.")
 
-        # TAB 2: ADMINISTRATOR
         with tab_adm_login:
             with st.form("form_login_admin"):
                 st.markdown("""
