@@ -369,6 +369,14 @@ PLOTLY_CFG = {"displayModeBar": False}
 # ==========================================
 # 2. KONEKSI & FUNGSI DATABASE MARIADB
 # ==========================================
+# ==========================================
+# 2. KONEKSI & FUNGSI DATABASE MARIADB
+# ==========================================
+ADMIN_CREDENTIALS = {
+    "admin": "admin123",
+    "operator": "uns2026"
+}
+
 def get_connection():
     if "mysql" in st.secrets:
         return mysql.connector.connect(
@@ -387,9 +395,6 @@ def get_connection():
         password="",
         database="db_pendaftaran_wisuda"
     )
-    
-def get_connection():
-    return mysql.connector.connect(**DB_CONFIG)
 
 def run_query(query, params=None):
     conn = get_connection()
