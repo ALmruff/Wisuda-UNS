@@ -719,41 +719,90 @@ banner_info = {
 }
 
 pill_txt, hero_title, hero_desc, w_label, w_val = banner_info[menu]
-
-st.markdown(f"""
-<div class="uns-hero">
-<div>
-<div class="uns-pill">{pill_txt}</div>
-<h1>{hero_title}</h1>
-<p>{hero_desc}</p>
-</div>
-<div class="hero-widget">
-<div class="hero-widget-label">{w_label}</div>
-<div class="hero-widget-val">{w_val}</div>
-<div style="font-size:0.74rem; color:#16A34A; font-weight:600; margin-top:4px;">● Terhubung MariaDB</div>
-</div>
-</div>
-""", unsafe_allow_html=True)
+if menu != "Login Portal":
+    st.markdown(f"""
+    <div class="uns-hero">
+    <div>
+    <div class="uns-pill">{pill_txt}</div>
+    <h1>{hero_title}</h1>
+    <p>{hero_desc}</p>
+    </div>
+    <div class="hero-widget">
+    <div class="hero-widget-label">{w_label}</div>
+    <div class="hero-widget-val">{w_val}</div>
+    <div style="font-size:0.74rem; color:#16A34A; font-weight:600; margin-top:4px;">● Terhubung MariaDB</div>
+    </div>
+    </div>
+    """, unsafe_allow_html=True)
 
 # ==========================================
 # HALAMAN LOGIN (MAHASISWA & ADMIN)
 # ==========================================
+# ==========================================
+# HALAMAN LOGIN PENUH (MAHASISWA & ADMIN)
+# ==========================================
 if menu == "Login Portal":
-    col_l, col_mid, col_r = st.columns([1, 1.4, 1])
+    # Sembunyikan sidebar sepenuhnya di halaman login
+    st.markdown("""
+    <style>
+        section[data-testid="stSidebar"], button[data-testid="collapsedControl"] {
+            display: none !important;
+        }
+        .block-container {
+            padding-top: 2rem !important;
+            max-width: 1100px !important;
+        }
+        /* Perbaiki tampilan Tab agar tidak terpotong & tanpa garis merah */
+        .stTabs [data-baseweb="tab-list"] {
+            width: 100%;
+            background: rgba(226, 232, 240, 0.75) !important;
+            padding: 5px !important;
+            border-radius: 14px !important;
+        }
+        .stTabs [data-baseweb="tab"] {
+            flex: 1 !important;
+            justify-content: center !important;
+            padding: 10px 14px !important;
+            border-radius: 10px !important;
+            font-weight: 700 !important;
+        }
+        .stTabs [data-baseweb="tab-highlight"], .stTabs [data-baseweb="tab-border"] {
+            display: none !important;
+        }
+    </style>
+    """, unsafe_allow_html=True)
+
+    col_l, col_mid, col_r = st.columns([1, 1.35, 1])
     with col_mid:
-        tab_mhs_login, tab_adm_login = st.tabs(["Login Mahasiswa", "Login Admin"])
+        # Tombol Kembali ke Dashboard Publik
+        if st.button("← Kembali ke Beranda & Statistik", use_container_width=False):
+            st.session_state.menu_aktif = "1. Dashboard & Visualisasi"
+            st.rerun()
+
+        # Header Kartu Login dengan Logo UNS
+        logo_login = f'<img src="{LOGO_DATA_URI}" style="width:58px; height:58px; object-fit:contain; margin-bottom:10px;">' if LOGO_DATA_URI else '<div style="font-size:2.2rem; margin-bottom:6px;">🎓</div>'
+        st.markdown(f"""
+        <div style="text-align:center; background:rgba(255,255,255,0.78); backdrop-filter:blur(16px); border:1px solid rgba(255,255,255,0.92); border-radius:20px; padding:1.4rem 1.2rem 1.1rem 1.2rem; margin:0.6rem 0 1rem 0; box-shadow:0 10px 30px rgba(2,132,199,0.08);">
+            {logo_login}
+            <div style="font-size:1.35rem; font-weight:800; color:#0F172A; letter-spacing:-0.2px;">Portal WISUDA UNS</div>
+            <div style="font-size:0.82rem; color:#64748B; margin-top:2px;">Universitas Sebelas Maret • Sistem Informasi Kelulusan</div>
+        </div>
+        """, unsafe_allow_html=True)
+
+        tab_mhs_login, tab_adm_login = st.tabs(["🎓 Mahasiswa", "🛡️ Administrator"])
 
         with tab_mhs_login:
             with st.form("form_login_mahasiswa"):
-                st.markdown("**Masuk sebagai Mahasiswa**")
-                st.caption("Gunakan NIM dan Tanggal Lahir Anda yang terdaftar di database.")
-                in_nim = st.text_input("NIM", placeholder="Contoh: M001")
+                st.markdown("#### Masuk Calon Wisudawan")
+                st.caption("Gunakan NIM dan Tanggal Lahir yang terdaftar pada sistem akademik.")
+                in_nim = st.text_input("Nomor Induk Mahasiswa (NIM)", placeholder="Contoh: M001")
                 in_tgl = st.date_input(
-                    "Tanggal Lahir (Password)",
+                    "Tanggal Lahir (Kata Sandi)",
                     value=datetime.date(2004, 1, 1),
                     min_value=datetime.date(1980, 1, 1),
                     max_value=datetime.date.today()
                 )
+                st.markdown("<div style='height:4px'></div>", unsafe_allow_html=True)
                 if st.form_submit_button("Masuk Portal Mahasiswa", type="primary", use_container_width=True):
                     with st.spinner("Memverifikasi akun mahasiswa..."):
                         df_cek = run_query(
@@ -767,7 +816,6 @@ if menu == "Login Portal":
                         st.session_state.user_name = df_cek.iloc[0]["nama"]
                         st.session_state.menu_aktif = "3. Alur Mahasiswa (Biodata, Yudisium & Daftar)"
                         st.toast(f"Selamat datang, {st.session_state.user_name}!", icon="🎓")
-                        time.sleep(0.5)
                         st.rerun()
                     else:
                         st.error("NIM atau Tanggal Lahir tidak cocok dengan data mahasiswa.")
@@ -782,7 +830,7 @@ if menu == "Login Portal":
                     r_prodi = st.selectbox("Program Studi", df_p_reg["label"].tolist())
                     r_agama = st.selectbox("Agama", df_a_reg["nama_agama"].tolist())
                     r_tmp = st.text_input("Tempat Lahir")
-                    r_tgl = st.date_input("Tanggal Lahir (Digunakan sebagai Password Login)", value=datetime.date(2004, 1, 1))
+                    r_tgl = st.date_input("Tanggal Lahir (Password Login)", value=datetime.date(2004, 1, 1))
                     r_hp = st.text_input("No. HP")
                     r_email = st.text_input("Email")
                     r_alamat = st.text_input("Alamat Domisili")
@@ -806,10 +854,11 @@ if menu == "Login Portal":
 
         with tab_adm_login:
             with st.form("form_login_admin"):
-                st.markdown("**Masuk sebagai Administrator**")
-                st.caption("Khusus petugas Biro Akademik untuk verifikasi & kelola data.")
+                st.markdown("#### Masuk Administrator Biro")
+                st.caption("Khusus petugas Biro Akademik untuk verifikasi berkas & penerbitan ijazah.")
                 in_user = st.text_input("Username Admin", placeholder="admin")
                 in_pass = st.text_input("Password", type="password", placeholder="••••••••")
+                st.markdown("<div style='height:4px'></div>", unsafe_allow_html=True)
                 if st.form_submit_button("Masuk Panel Admin", type="primary", use_container_width=True):
                     if in_user in ADMIN_CREDENTIALS and ADMIN_CREDENTIALS[in_user] == in_pass:
                         st.session_state.logged_in = True
@@ -818,11 +867,9 @@ if menu == "Login Portal":
                         st.session_state.user_name = "Administrator Biro Akademik"
                         st.session_state.menu_aktif = "4. Alur Admin (Verifikasi, Ijazah & Toga)"
                         st.toast("Login Administrator berhasil!", icon="🛡️")
-                        time.sleep(0.5)
                         st.rerun()
                     else:
                         st.error("Username atau password admin salah.")
-
 # ==========================================
 # MENU 1: DASHBOARD & VISUALISASI
 # ==========================================
