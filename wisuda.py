@@ -858,7 +858,13 @@ if menu == "Login Portal":
         """, unsafe_allow_html=True)
 
         tab_mhs_login, tab_adm_login = st.tabs(["Mahasiswa", "Administrator"])
-
+st.markdown("""
+        <style>
+            [data-baseweb="tab-highlight"], [data-baseweb="tab-border"] { display: none !important; }
+            [data-baseweb="tab"]::after, [data-baseweb="tab"]::before { display: none !important; }
+            [data-baseweb="tab"][aria-selected="true"] { border-bottom: none !important; }
+        </style>
+        """, unsafe_allow_html=True)
         with tab_mhs_login:
             with st.form("form_login_mahasiswa"):
                 st.markdown("""
