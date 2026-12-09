@@ -369,24 +369,25 @@ PLOTLY_CFG = {"displayModeBar": False}
 # ==========================================
 # 2. KONEKSI & FUNGSI DATABASE MARIADB
 # ==========================================
-if "mysql" in st.secrets:
-    DB_CONFIG = {
-        "host": st.secrets["mysql"]["host"],
-        "port": int(st.secrets["mysql"].get("port", 4000)),
-        "user": st.secrets["mysql"]["user"],
-        "password": st.secrets["mysql"]["password"],
-        "database": st.secrets["mysql"]["database"],
-        "use_pure": True,
-        "ssl_disabled": False
-    }
-else:
-    DB_CONFIG = {
-        "host": "localhost",
-        "user": "root",
-        "password": "",
-        "database": "db_pendaftaran_wisuda"
-    }
-
+def get_connection():
+    if "mysql" in st.secrets:
+        return mysql.connector.connect(
+            host=st.secrets["mysql"]["host"],
+            port=int(st.secrets["mysql"].get("port", 4000)),
+            user=st.secrets["mysql"]["user"],
+            password=st.secrets["mysql"]["password"],
+            database=st.secrets["mysql"]["database"],
+            use_pure=True,
+            ssl_disabled=False,
+            ssl_verify_cert=False
+        )
+    return mysql.connector.connect(
+        host="localhost",
+        user="root",
+        password="",
+        database="db_pendaftaran_wisuda"
+    )
+    
 def get_connection():
     return mysql.connector.connect(**DB_CONFIG)
 
