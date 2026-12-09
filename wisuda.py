@@ -736,65 +736,122 @@ if menu != "Login Portal":
     """, unsafe_allow_html=True)
 
 # ==========================================
-# HALAMAN LOGIN (MAHASISWA & ADMIN)
-# ==========================================
-# ==========================================
-# HALAMAN LOGIN PENUH (MAHASISWA & ADMIN)
+# HALAMAN LOGIN MODERN GLASSMORPHISM (MAHASISWA & ADMIN)
 # ==========================================
 if menu == "Login Portal":
-    # Sembunyikan sidebar sepenuhnya di halaman login
+    if "login_tab" not in st.session_state:
+        st.session_state.login_tab = "mahasiswa"
+
     st.markdown("""
     <style>
         section[data-testid="stSidebar"], button[data-testid="collapsedControl"] {
             display: none !important;
         }
         .block-container {
-            padding-top: 2rem !important;
-            max-width: 1100px !important;
+            padding-top: 2.2rem !important;
+            max-width: 1120px !important;
         }
-        /* Perbaiki tampilan Tab agar tidak terpotong & tanpa garis merah */
-        .stTabs [data-baseweb="tab-list"] {
-            width: 100%;
-            background: rgba(226, 232, 240, 0.75) !important;
-            padding: 5px !important;
-            border-radius: 14px !important;
+        /* Background Mesh dengan Orbs Kaca yang Lebih Hidup */
+        .stApp {
+            background:
+                radial-gradient(circle at 20% 25%, rgba(56, 189, 248, 0.24) 0%, transparent 42%),
+                radial-gradient(circle at 80% 75%, rgba(250, 204, 21, 0.18) 0%, transparent 40%),
+                radial-gradient(circle at 75% 20%, rgba(16, 185, 129, 0.15) 0%, transparent 38%),
+                linear-gradient(135deg, #E0F2FE 0%, #F8FAFC 55%, #ECFDF5 100%) !important;
         }
-        .stTabs [data-baseweb="tab"] {
-            flex: 1 !important;
-            justify-content: center !important;
-            padding: 10px 14px !important;
-            border-radius: 10px !important;
-            font-weight: 700 !important;
+        /* Tombol Back Glass Pill */
+        div[data-testid="stButton"] button[kind="tertiary"] {
+            background: rgba(255, 255, 255, 0.55) !important;
+            backdrop-filter: blur(12px) !important;
+            border: 1px solid rgba(255, 255, 255, 0.85) !important;
+            border-radius: 999px !important;
+            padding: 0.35rem 1rem !important;
+            color: #0F172A !important;
+            font-weight: 600 !important;
+            font-size: 0.82rem !important;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04) !important;
         }
-        .stTabs [data-baseweb="tab-highlight"], .stTabs [data-baseweb="tab-border"] {
-            display: none !important;
+        div[data-testid="stButton"] button[kind="tertiary"]:hover {
+            background: rgba(255, 255, 255, 0.9) !important;
+            color: #0284C7 !important;
+            transform: translateX(-2px);
+        }
+        /* Form Container Ultra-Glass */
+        div[data-testid="stForm"] {
+            background: rgba(255, 255, 255, 0.62) !important;
+            backdrop-filter: blur(22px) saturate(180%) !important;
+            -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+            border: 1.5px solid rgba(255, 255, 255, 0.92) !important;
+            border-radius: 24px !important;
+            padding: 1.75rem 1.65rem !important;
+            box-shadow: 0 20px 45px rgba(2, 132, 199, 0.09), inset 0 1px 0 rgba(255,255,255,0.9) !important;
+        }
+        /* Input Field Kaca */
+        div[data-baseweb="input"] > div {
+            background: rgba(255, 255, 255, 0.78) !important;
+            border: 1px solid rgba(186, 230, 253, 0.9) !important;
+            border-radius: 13px !important;
+            transition: all 0.2s ease !important;
+        }
+        div[data-baseweb="input"] > div:focus-within {
+            background: #FFFFFF !important;
+            border-color: #0284C7 !important;
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14) !important;
         }
     </style>
     """, unsafe_allow_html=True)
 
-    col_l, col_mid, col_r = st.columns([1, 1.35, 1])
+    col_l, col_mid, col_r = st.columns([1, 1.32, 1])
     with col_mid:
-        # Tombol Kembali ke Dashboard Publik
-        if st.button("← Kembali ke Beranda & Statistik", use_container_width=False):
+        if st.button("← Kembali ke Beranda", type="tertiary"):
             st.session_state.menu_aktif = "1. Dashboard & Visualisasi"
             st.rerun()
 
-        # Header Kartu Login dengan Logo UNS
-        logo_login = f'<img src="{LOGO_DATA_URI}" style="width:58px; height:58px; object-fit:contain; margin-bottom:10px;">' if LOGO_DATA_URI else '<div style="font-size:2.2rem; margin-bottom:6px;">🎓</div>'
+        # Header Glass Card
+        logo_login = (
+            f'<img src="{LOGO_DATA_URI}" style="width:62px; height:62px; object-fit:contain; filter:drop-shadow(0 4px 10px rgba(2,132,199,0.18)); margin-bottom:10px;">'
+            if LOGO_DATA_URI else '<div style="font-size:2.4rem; margin-bottom:6px;">🎓</div>'
+        )
         st.markdown(f"""
-        <div style="text-align:center; background:rgba(255,255,255,0.78); backdrop-filter:blur(16px); border:1px solid rgba(255,255,255,0.92); border-radius:20px; padding:1.4rem 1.2rem 1.1rem 1.2rem; margin:0.6rem 0 1rem 0; box-shadow:0 10px 30px rgba(2,132,199,0.08);">
+        <div style="text-align:center; background:rgba(255,255,255,0.62); backdrop-filter:blur(22px) saturate(180%); -webkit-backdrop-filter:blur(22px) saturate(180%); border:1.5px solid rgba(255,255,255,0.92); border-radius:24px; padding:1.5rem 1.3rem 1.25rem 1.3rem; margin:0.65rem 0 0.85rem 0; box-shadow:0 16px 36px rgba(2,132,199,0.08), inset 0 1px 0 rgba(255,255,255,0.9);">
             {logo_login}
-            <div style="font-size:1.35rem; font-weight:800; color:#0F172A; letter-spacing:-0.2px;">Portal WISUDA UNS</div>
-            <div style="font-size:0.82rem; color:#64748B; margin-top:2px;">Universitas Sebelas Maret • Sistem Informasi Kelulusan</div>
+            <div style="font-size:1.42rem; font-weight:800; color:#0F172A; letter-spacing:-0.3px;">Portal WISUDA UNS</div>
+            <div style="font-size:0.82rem; color:#475569; margin-top:3px; font-weight:500;">Universitas Sebelas Maret • Layanan Kelulusan Terpadu</div>
         </div>
         """, unsafe_allow_html=True)
 
-        tab_mhs_login, tab_adm_login = st.tabs(["🎓 Mahasiswa", "🛡️ Administrator"])
+        # Modern Segmented Glass Pill Switcher (Pengganti Tab Jadul)
+        sw1, sw2 = st.columns(2, gap="small")
+        with sw1:
+            if st.button(
+                "Mahasiswa",
+                key="switch_mhs",
+                use_container_width=True,
+                type="primary" if st.session_state.login_tab == "mahasiswa" else "secondary"
+            ):
+                st.session_state.login_tab = "mahasiswa"
+                st.rerun()
+        with sw2:
+            if st.button(
+                "Administrator",
+                key="switch_adm",
+                use_container_width=True,
+                type="primary" if st.session_state.login_tab == "admin" else "secondary"
+            ):
+                st.session_state.login_tab = "admin"
+                st.rerun()
 
-        with tab_mhs_login:
+        st.markdown("<div style='height:6px'></div>", unsafe_allow_html=True)
+
+        # FORM MAHASISWA
+        if st.session_state.login_tab == "mahasiswa":
             with st.form("form_login_mahasiswa"):
-                st.markdown("#### Masuk Calon Wisudawan")
-                st.caption("Gunakan NIM dan Tanggal Lahir yang terdaftar pada sistem akademik.")
+                st.markdown("""
+                <div style="margin-bottom:0.8rem;">
+                    <div style="font-size:1.15rem; font-weight:800; color:#0F172A;">Masuk Calon Wisudawan</div>
+                    <div style="font-size:0.81rem; color:#64748B; margin-top:2px;">Gunakan NIM dan Tanggal Lahir yang terdaftar di database akademik.</div>
+                </div>
+                """, unsafe_allow_html=True)
                 in_nim = st.text_input("Nomor Induk Mahasiswa (NIM)", placeholder="Contoh: M001")
                 in_tgl = st.date_input(
                     "Tanggal Lahir (Kata Sandi)",
@@ -802,7 +859,7 @@ if menu == "Login Portal":
                     min_value=datetime.date(1980, 1, 1),
                     max_value=datetime.date.today()
                 )
-                st.markdown("<div style='height:4px'></div>", unsafe_allow_html=True)
+                st.markdown("<div style='height:6px'></div>", unsafe_allow_html=True)
                 if st.form_submit_button("Masuk Portal Mahasiswa", type="primary", use_container_width=True):
                     with st.spinner("Memverifikasi akun mahasiswa..."):
                         df_cek = run_query(
@@ -852,13 +909,18 @@ if menu == "Login Portal":
                         else:
                             st.warning("NIM, Nama Lengkap, dan NIK wajib diisi.")
 
-        with tab_adm_login:
+        # FORM ADMINISTRATOR
+        else:
             with st.form("form_login_admin"):
-                st.markdown("#### Masuk Administrator Biro")
-                st.caption("Khusus petugas Biro Akademik untuk verifikasi berkas & penerbitan ijazah.")
+                st.markdown("""
+                <div style="margin-bottom:0.8rem;">
+                    <div style="font-size:1.15rem; font-weight:800; color:#0F172A;">Masuk Administrator Biro</div>
+                    <div style="font-size:0.81rem; color:#64748B; margin-top:2px;">Khusus petugas Biro Akademik untuk verifikasi berkas & penerbitan ijazah.</div>
+                </div>
+                """, unsafe_allow_html=True)
                 in_user = st.text_input("Username Admin", placeholder="admin")
                 in_pass = st.text_input("Password", type="password", placeholder="••••••••")
-                st.markdown("<div style='height:4px'></div>", unsafe_allow_html=True)
+                st.markdown("<div style='height:6px'></div>", unsafe_allow_html=True)
                 if st.form_submit_button("Masuk Panel Admin", type="primary", use_container_width=True):
                     if in_user in ADMIN_CREDENTIALS and ADMIN_CREDENTIALS[in_user] == in_pass:
                         st.session_state.logged_in = True
