@@ -371,16 +371,17 @@ PLOTLY_CFG = {"displayModeBar": False}
 # ==========================================
 if "mysql" in st.secrets:
     DB_CONFIG = {
-        "host": st.secrets["mysql"]["host"],
-        "port": int(st.secrets["mysql"]["port"]),
-        "user": st.secrets["mysql"]["user"],
-        "password": st.secrets["mysql"]["password"],
-        "database": st.secrets["mysql"]["database"]
+        "host": st.secrets["mysql"]["gateway01.ap-southeast-1.prod.aws.tidbcloud.com"],
+        "port": int(st.secrets["mysql"].get("port", 4000)),
+        "user": st.secrets["mysql"]["3TNLPLry71xfjYB.root"],
+        "password": st.secrets["mysql"]["dM4IbV6uJXlQPxPR"],
+        "database": st.secrets["mysql"]["db_pendaftaran_wisuda"],
+        "use_pure": True,
+        "ssl_disabled": False
     }
 else:
     DB_CONFIG = {
         "host": "localhost",
-        "port": 3306,
         "user": "root",
         "password": "",
         "database": "db_pendaftaran_wisuda"
