@@ -859,7 +859,6 @@ if menu == "Login Portal":
 
         tab_mhs_login, tab_adm_login = st.tabs(["Mahasiswa", "Administrator"])
 
-        """, unsafe_allow_html=True)
         with tab_mhs_login:
             with st.form("form_login_mahasiswa"):
                 st.markdown("""
